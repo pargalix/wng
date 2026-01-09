@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wng Community</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #000000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .logo-container {
+            margin-bottom: 60px;
+            animation: fadeInZoom 1.5s ease-out;
+        }
+
+        .logo-container img {
+            max-width: 400px;
+            width: 80%;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+        }
+
+        .divider {
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            margin: 20px auto;
+            animation: expandLine 1.5s ease-out forwards, linePulse 2s ease-in-out 1.5s infinite;
+        }
+
+        /* İlk divider (logo altı) */
+        .logo-container + .divider {
+            animation: expandLine 1.5s ease-out 0.8s forwards, linePulse 2s ease-in-out 2.3s infinite;
+        }
+
+        /* İkinci divider (subtitle altı) */
+        .subtitle + .divider {
+            animation: expandLine 1.5s ease-out 1.5s forwards, linePulse 2s ease-in-out 3s infinite;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 3px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hacked-by {
+            color: #ffffff;
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .team-name {
+            color: #ff0000;
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .subtitle {
+            color: #ff0000;
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .message {
+            color: #ffffff;
+            font-size: 1.8em;
+            margin: 40px 0;
+            letter-spacing: 1px;
+            line-height: 1.6;
+            animation: fadeIn 2.5s ease-out;
+        }
+
+        .members {
+            color: #ff0000;
+            font-size: 1.3em;
+            margin: 20px auto;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .members.typing {
+            overflow: hidden;
+            border-right: 3px solid #ff0000;
+            animation: typing 3s steps(14) forwards, blink-cursor 0.75s step-end infinite;
+        }
+
+        .website {
+            color: #ff0000;
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 20px;
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            animation: fadeIn 3.5s ease-out;
+        }
+
+        .website:hover {
+            background-color: #ff0000;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+
+        /* ANIMASYONLAR */
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 25px rgba(255, 0, 0, 1), 0 0 35px rgba(255, 0, 0, 0.7);
+            }
+        }
+
+        @keyframes expandLine {
+            from { 
+                width: 0; 
+            }
+            to { 
+                width: 100px; 
+            }
+        }
+
+        @keyframes linePulse {
+            0%, 100% {
+                opacity: 0.5;
+                box-shadow: 0 0 5px #ff0000;
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000;
+            }
+        }
+
+        @keyframes typing {
+            from { 
+                width: 0; 
+            }
+            to { 
+                width: 14ch; 
+            }
+        }
+
+        @keyframes blink-cursor {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+                text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+                text-shadow: -2px 0 0 #ff0000, 2px 0 0 #00ffff;
+            }
+            40% {
+                transform: translate(-2px, -2px);
+                text-shadow: 2px 0 0 #ff0000, -2px 0 0 #00ff00;
+            }
+            60% {
+                transform: translate(2px, 2px);
+                text-shadow: -2px 0 0 #00ffff, 2px 0 0 #ff0000;
+            }
+            80% {
+                transform: translate(2px, -2px);
+                text-shadow: 2px 0 0 #00ff00, -2px 0 0 #ff0000;
+            }
+            100% {
+                transform: translate(0);
+                text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hacked-by {
+                font-size: 2em;
+            }
+            
+            .team-name {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 2em;
+            }
+            
+            .message {
+                font-size: 1.3em;
+            }
+            
+            .members {
+                font-size: 1em;
+            }
+            
+            .logo-container img {
+                max-width: 300px;
+            }
+        }
+        * {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="anka.png" alt="Wng Community - Red Team">
+        </div>
+        
+        <div class="divider"></div>
+        
+        <h1 class="hacked-by">Hacked By;</h1>
+        
+        <h2 class="team-name">Wng Community</h2>
+        
+        <h3 class="subtitle">Saldırı Timleri</h3>
+        
+        <div class="divider"></div>
+        
+        <p class="message">
+            İstediğimiz Zaman İstediğimiz Her Yerde!
+        </p>
+        
+       <div style="text-align: center;">
+    <p class="members">
+        <a href="https://www.linkedin.com/in/pargali-‎-1085b03a4/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+            root@PARGALI
+        </a>
+    </p>
+</div>
+        
+        <a href="https://wng.ist" class="website">[ Wng.ist ]</a>
+    </div>
+
+    <audio id="bgMusic" autoplay loop muted>
+        <source src="wng.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Müzik kontrolü
+        document.addEventListener('click', function() {
+            var audio = document.getElementById('bgMusic');
+            audio.muted = false;
+            audio.play();
+        }, { once: true });
+
+        // Typing ve glitch animasyonları
+        window.addEventListener('load', function() {
+            var membersEl = document.querySelector('.members');
+            
+            // İlk width'i 0 yap
+            membersEl.style.width = '0';
+            
+            // 1 saniye sonra typing başlat
+            setTimeout(function() {
+                membersEl.classList.add('typing');
+            }, 1000);
+            
+            // 4 saniye sonra typing'i kaldır, glitch ekle
+            setTimeout(function() {
+                membersEl.classList.remove('typing');
+                membersEl.style.width = '14ch';
+                membersEl.style.borderRight = 'none';
+                membersEl.classList.add('glitch');
+            }, 4000);
+        });
+    </script>
+    <script type="text/javascript">
+		document.onkeydown = function (event) {
+		     event = (event || window.event);
+		     if (event.keyCode == 123 || event.keyCode == 18)
+		     {
+		           return false;
+		     }
+		}
+		document.addEventListener('contextmenu', event => event.preventDefault());
+	</script>
+
+ <script>
+    /*function check(e)
+    {
+    alert(e.keyCode);
+    }*/
+    document.onkeydown = function(e) {
+            if (e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 85 || e.keyCode === 117)) {//Alt+c, Alt+v will also be disabled sadly.
+               
+            }
+            return false;
+    };
+    </script>
+    <script>
+        // Sağ tık menüsünü engelle
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+
+// Sürükle-bırakı engelle
+document.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+});
+
+// Metin seçmeyi engelle
+document.addEventListener('selectstart', function(e) {
+    e.preventDefault();
+});
+    </script>
+
+</body>
+</html>
